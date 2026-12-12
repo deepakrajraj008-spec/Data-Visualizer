@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Visualizer</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head><body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark small">MA</div><div><b>Marks Analytics</b><small>PRO WORKSPACE</small></div></div>
+  <div class="side-label">WORKSPACE</div>
+  <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+  <a class="nav-link" href="#students"><span>▤</span> Student Records</a>
+  <a class="nav-link" href="#insights"><span>◈</span> Data Insights</a>
+  <div class="side-label">PREFERENCES</div>
+  <button class="nav-link" id="settingsNav"><span>⚙</span> Settings</button>
+  <div class="sidebar-bottom"><div class="user-mini"><div class="avatar">{{ username[:1]|upper }}</div><div><b>{{ username }}</b><small>Administrator</small></div></div><a class="logout" href="{{ url_for('logout') }}">↗ Sign out</a></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="menuBtn">☰</button><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h1>Overview <span class="live-dot"></span></h1></div></div>
+<div class="top-actions"><span class="date-label" id="todayLabel"></span><button class="icon-btn" id="themeToggle" title="Toggle dark/light">☼</button><button class="btn primary" id="addTopBtn">＋ Add student</button></div></header>
+<section id="overview">
+<div class="welcome-row"><div><h2>Your data. Your insights.</h2><p class="muted">A live view of the student performance data you enter.</p></div><div class="chip">● LIVE DATA</div></div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon purple">♙</span></div><strong id="totalStudents">0</strong><small>Student records in database</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Class average</span><span class="stat-icon blue">⌁</span></div><strong id="average">0%</strong><small>Average of student percentages</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Highest score</span><span class="stat-icon green">↗</span></div><strong id="highest">0%</strong><small id="topStudent">No records yet</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Pass rate</span><span class="stat-icon orange">✓</span></div><strong id="passRate">0%</strong><small>Based on 33% threshold</small></article>
+</div>
+</section>
+<section class="content-grid" id="insights">
+  <article class="panel chart-panel wide"><div class="panel-head"><div><h3>Performance overview</h3><p class="muted">Compare student percentages</p></div><select id="chartLimit"><option value="10">Top 10</option><option value="20">Top 20</option><option value="all">All students</option></select></div><div class="chart-wrap"><canvas id="performanceChart"></canvas><div class="empty-chart" id="emptyChart">Add student data to see your chart.</div></div></article>
+  <article class="panel chart-panel"><div class="panel-head"><div><h3>Grade distribution</h3><p class="muted">How grades are spread</p></div></div><div class="donut-wrap"><canvas id="gradeChart"></canvas><div class="empty-chart" id="emptyGrade">No grade data yet.</div></div><div class="legend" id="gradeLegend"></div></article>
+  <article class="panel chart-panel"><div class="panel-head"><div><h3>Subject averages</h3><p class="muted">Average percentage by subject</p></div></div><div class="chart-wrap small-chart"><canvas id="subjectChart"></canvas><div class="empty-chart" id="emptySubject">Add subject marks to compare.</div></div></article>
+  <article class="panel chart-panel wide"><div class="panel-head"><div><h3>Score distribution</h3><p class="muted">Student performance bands</p></div></div><div class="chart-wrap small-chart"><canvas id="distributionChart"></canvas><div class="empty-chart" id="emptyDistribution">No records to analyze.</div></div></article>
+</section>
+<section class="panel records-panel" id="students">
+<div class="panel-head records-head"><div><h3>Student records</h3><p class="muted">Manage and sort your complete dataset.</p></div><div class="record-actions"><button class="btn subtle" id="templateBtn">↓ Excel template</button><label class="btn subtle upload-label">↑ Import Excel/CSV<input type="file" id="importFile" accept=".xlsx,.csv" hidden></label><button class="btn subtle" id="exportBtn">⇩ Export Excel</button><button class="btn primary" id="addBtn">＋ Add student</button></div></div>
+<div class="table-tools"><input id="searchInput" class="search-box" placeholder="⌕  Search name, roll number or branch..."><select id="sortSelect"><option value="newest">Recently added</option><option value="highest">Highest percentage</option><option value="lowest">Lowest percentage</option><option value="name">Name A–Z</option><option value="roll">Roll number</option></select><span id="recordCount" class="muted small-text">0 records</span></div>
+<div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>BRANCH</th><th>TOTAL</th><th>PERCENTAGE</th><th>GRADE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="studentRows"><tr><td colspan="8" class="empty-row">No student data yet. Add your first student.</td></tr></tbody></table></div>
+</section>
+<footer>MARKS ANALYTICS PRO <span>Built for clear, data-driven academic insights.</span></footer>
+</main></div>
+
+<div class="modal-backdrop" id="studentModal"><section class="modal"><div class="modal-head"><div><p class="eyebrow">STUDENT PROFILE</p><h2 id="modalTitle">Add student</h2></div><button class="icon-btn" data-close="studentModal">✕</button></div>
+<form id="studentForm"><input type="hidden" id="studentId"><div class="form-grid">
+<div><label>Student name *</label><input id="studentName" required placeholder="e.g. Aarav Kumar"></div>
+<div><label>Roll number *</label><input id="rollNumber" required placeholder="e.g. CSE001"></div>
+<div><label>Branch</label><input id="branch" placeholder="e.g. CSE"></div><div><label>Semester</label><input id="semester" placeholder="e.g. 4"></div></div>
+<div class="subject-head"><h3>Subject marks</h3><button type="button" class="btn subtle small-btn" id="addSubject">＋ Add subject</button></div>
+<div id="subjectRows"></div><div class="modal-foot"><button type="button" class="btn subtle" data-close="studentModal">Cancel</button><button class="btn primary" type="submit">Save student</button></div></form></section></div>
+
+<div class="modal-backdrop" id="settingsModal"><section class="modal settings-modal"><div class="modal-head"><div><p class="eyebrow">PERSONALIZE</p><h2>Dashboard settings</h2></div><button class="icon-btn" data-close="settingsModal">✕</button></div>
+<h3>Appearance mode</h3><div class="choice-row"><button class="theme-choice" data-mode="dark">☾ Dark</button><button class="theme-choice" data-mode="light">☼ Light</button><button class="theme-choice" data-mode="system">▧ System</button></div>
+<h3>Accent color</h3><div class="swatches"><button data-accent="#7667f5" style="--swatch:#7667f5" aria-label="Purple"></button><button data-accent="#1687e8" style="--swatch:#1687e8" aria-label="Blue"></button><button data-accent="#0da88a" style="--swatch:#0da88a" aria-label="Green"></button><button data-accent="#e58b35" style="--swatch:#e58b35" aria-label="Orange"></button><button data-accent="#e05287" style="--swatch:#e05287" aria-label="Pink"></button><input type="color" id="customAccent" value="#7667f5" title="Custom accent"></div>
+<div class="settings-divider"></div><h3>Change admin password</h3><form id="passwordForm"><label>Current password</label><input type="password" id="oldPassword" required><label>New password (minimum 8 characters)</label><input type="password" id="newPassword" minlength="8" required><button class="btn primary" type="submit">Update password</button></form>
+<div class="modal-foot"><button class="btn subtle" data-close="settingsModal">Done</button></div></section></div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static',filename='js/app.js') }}"></script>
+</body></html>

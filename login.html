@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Marks Analytics Pro</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"></head>
+<body class="login-page">
+<div class="login-orb orb-one"></div><div class="login-orb orb-two"></div>
+<main class="login-card">
+  <div class="brand-mark">MA</div><p class="eyebrow">ACADEMIC INTELLIGENCE</p>
+  <h1>Welcome back</h1><p class="muted">Sign in to your Marks Analytics workspace.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert error">{{ message }}</div>{% endfor %}{% endwith %}
+  <form method="post">
+    <label>Username</label><input name="username" placeholder="Enter username" required autocomplete="username">
+    <label>Password</label><input type="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+    <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+  </form>
+  <p class="login-foot">Local dashboard · Your data stays in your SQLite database</p>
+</main></body></html>
