@@ -1,6 +1,7 @@
 import csv
 import io
 import os
+import shutil
 import sqlite3
 from datetime import datetime
 from functools import wraps
@@ -24,6 +25,12 @@ app.secret_key = os.environ.get(
     "SECRET_KEY", "change-this-secret-key-before-deployment"
 )
 DB_PATH = os.path.join(os.path.dirname(__file__), "marks_dashboard.db")
+# Vercel allows writes only in /tmp (temporary storage).
+if os.environ.get("VERCEL"):
+    tmp_db = os.path.join("/tmp", "marks_dashboard.db")
+    if not os.path.exists(tmp_db) and os.path.exists(DB_PATH):
+        shutil.copyfile(DB_PATH, tmp_db)
+    DB_PATH = tmp_db
 XLSX_MIMETYPE = (
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 )
@@ -67,6 +74,9 @@ def init_db():
                 ("admin", generate_password_hash("Admin@123")),
             )
         con.commit()
+
+
+init_db()
 
 
 def login_required(fn):
