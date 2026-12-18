@@ -17,7 +17,7 @@
 </aside>
 <main class="main-content">
 <header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="menuBtn">☰</button><div><p class="eyebrow">ACADEMIC PERFORMANCE</p><h1>Overview <span class="live-dot"></span></h1></div></div>
-<div class="top-actions"><span class="date-label" id="todayLabel"></span><button class="icon-btn" id="themeToggle" title="Toggle dark/light">☼</button><button class="btn primary" id="addTopBtn">＋ Add student</button></div></header>
+<div class="top-actions"><span class="date-label" id="todayLabel"></span><div class="swatches top-swatches" role="group" aria-label="Choose dashboard color theme"><button data-palette="blue" style="--swatch:#1687e8" aria-label="Blue theme" aria-pressed="false" title="Blue"></button><button data-palette="violet" style="--swatch:#7667f5" aria-label="Violet theme" aria-pressed="true" title="Violet"></button><button data-palette="green" style="--swatch:#0da88a" aria-label="Green theme" aria-pressed="false" title="Green"></button><button data-palette="rose" style="--swatch:#e05287" aria-label="Rose theme" aria-pressed="false" title="Rose"></button></div><button class="icon-btn" id="themeToggle" title="Toggle dark/light" aria-label="Toggle dark/light mode">☼</button><button class="btn primary" id="addTopBtn">＋ Add student</button></div></header>
 <section id="overview">
 <div class="welcome-row"><div><h2>Your data. Your insights.</h2><p class="muted">A live view of the student performance data you enter.</p></div><div class="chip">● LIVE DATA</div></div>
 <div class="stats-grid">
@@ -51,7 +51,7 @@
 
 <div class="modal-backdrop" id="settingsModal"><section class="modal settings-modal"><div class="modal-head"><div><p class="eyebrow">PERSONALIZE</p><h2>Dashboard settings</h2></div><button class="icon-btn" data-close="settingsModal">✕</button></div>
 <h3>Appearance mode</h3><div class="choice-row"><button class="theme-choice" data-mode="dark">☾ Dark</button><button class="theme-choice" data-mode="light">☼ Light</button><button class="theme-choice" data-mode="system">▧ System</button></div>
-<h3>Color theme</h3><div class="swatches"><button data-palette="blue" style="--swatch:#1687e8" aria-label="Blue theme" aria-pressed="false" title="Blue"></button><button data-palette="violet" style="--swatch:#7667f5" aria-label="Violet theme" aria-pressed="true" title="Violet"></button><button data-palette="green" style="--swatch:#0da88a" aria-label="Green theme" aria-pressed="false" title="Green"></button><button data-palette="rose" style="--swatch:#e05287" aria-label="Rose theme" aria-pressed="false" title="Rose"></button><input type="color" id="customAccent" value="#7667f5" title="Custom accent color"></div>
+<h3>Custom accent color</h3><div class="swatches"><input type="color" id="customAccent" value="#7667f5" title="Custom accent color"></div>
 <div class="settings-divider"></div><h3>Change admin password</h3><form id="passwordForm"><label>Current password</label><input type="password" id="oldPassword" required><label>New password (minimum 8 characters)</label><input type="password" id="newPassword" minlength="8" required><button class="btn primary" type="submit">Update password</button></form>
 <div class="modal-foot"><button class="btn subtle" data-close="settingsModal">Done</button></div></section></div>
 <div id="toast" class="toast"></div>
