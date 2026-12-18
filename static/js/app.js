@@ -43,9 +43,13 @@ $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
 $('themeToggle').onclick=()=>setMode(document.body.classList.contains('dark')?'light':'dark');
 $('settingsNav').onclick=()=>showModal('settingsModal');
 function setMode(mode){const dark=mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.body.classList.toggle('dark',dark);localStorage.setItem('ma-mode',mode);document.querySelectorAll('.theme-choice').forEach(b=>b.classList.toggle('selected',b.dataset.mode===mode));renderCharts()}
-function setAccent(color){document.documentElement.style.setProperty('--accent',color);localStorage.setItem('ma-accent',color);$('customAccent').value=color;renderCharts()}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>setAccent(b.dataset.accent));$('customAccent').oninput=e=>setAccent(e.target.value);
+const palettes={blue:'#1687e8',violet:'#7667f5',green:'#0da88a',rose:'#e05287'};
+function setPalette(name){if(!Object.prototype.hasOwnProperty.call(palettes,name))return;document.body.dataset.palette=name;document.documentElement.style.removeProperty('--accent');localStorage.setItem('ma-palette',name);localStorage.setItem('ma-accent',palettes[name]);$('customAccent').value=palettes[name];document.querySelectorAll('[data-palette]').forEach(b=>{const selected=b.dataset.palette===name;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});renderCharts()}
+function setAccent(color){document.body.dataset.palette='custom';document.documentElement.style.setProperty('--accent',color);localStorage.setItem('ma-palette','custom');localStorage.setItem('ma-accent',color);$('customAccent').value=color;document.querySelectorAll('[data-palette]').forEach(b=>b.classList.remove('selected'));renderCharts()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.querySelectorAll('[data-palette]').forEach(b=>b.onclick=()=>setPalette(b.dataset.palette));
+$('customAccent').oninput=e=>setAccent(e.target.value);
 $('passwordForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_password:$('oldPassword').value,new_password:$('newPassword').value})});toast(d.message);e.target.reset()}catch(err){toast(err.message,true)}};
 $('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');document.querySelectorAll('.nav-link[href^="#"]').forEach(a=>a.onclick=()=>{$('sidebar').classList.remove('open')});
 $('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-setMode(localStorage.getItem('ma-mode')||'system');setAccent(localStorage.getItem('ma-accent')||'#7667f5');loadData();
+setMode(localStorage.getItem('ma-mode')||'system');const savedPalette=localStorage.getItem('ma-palette');if(savedPalette&&savedPalette!=='custom')setPalette(savedPalette);else if(savedPalette==='custom'||localStorage.getItem('ma-accent'))setAccent(localStorage.getItem('ma-accent')||'#7667f5');else setPalette('violet');loadData();

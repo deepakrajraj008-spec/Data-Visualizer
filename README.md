@@ -47,7 +47,7 @@ Use the dashboard's **Download Excel Template** button to get a ready-made examp
 - Dynamic bar, doughnut, line and radar charts
 - Excel/CSV import and Excel export
 - PDF print report via browser print dialog
-- Dark/light mode and accent color selection
+- Dark/light mode, blue/violet/green/rose color themes, and custom accent color selection
 - SQLite storage
 
 ## Important
